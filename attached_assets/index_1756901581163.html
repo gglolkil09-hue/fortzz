@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortz - Tank Battle Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="ui">
+            <div id="stats">
+                <div id="score">Score: <span id="scoreValue">0</span></div>
+                <div id="level">Level: <span id="levelValue">1</span></div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="respawnScreen" class="hidden">
+            <div id="respawnContent">
+                <h2>💥 You were destroyed! 💥</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <button id="respawnBtn">🚀 Respawn</button>
+            </div>
+        </div>
+        
+        <!-- Lobby Screen -->
+        <div id="lobbyScreen">
+            <div id="lobbyContent">
+                <h1>Fortz</h1>
+                
+                <div id="playerNameInput">
+                    <input type="text" id="playerName" placeholder="Enter name" maxlength="15">
+                </div>
+                
+                <button id="joinGameBtn">Play</button>
+            </div>
+        </div>
+        
+        <div id="instructions">
+            <h3>🎯 Controls:</h3>
+            <p>WASD or Arrow Keys - Move Tank</p>
+            <p>Mouse - Aim Cannon</p>
+            <p>Left Click - Fire!</p>
+            <p>Q - Auto-Fire Toggle</p>
+        </div>
+    </div>
+
+    <!-- Socket.io client library -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
